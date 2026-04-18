@@ -15,10 +15,10 @@
     background-repeat: no-repeat;
 }
 
-/* Elegant Frosted Glass */
+/* Elegant Frosted Glass - Lightened for Image Visibility */
 .glass-card {
-    background: rgba(30, 41, 59, 0.4); /* Slate 800 with transparency */
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    background: rgba(15, 23, 42, 0.45); /* Highly transparent dark slate */
+    backdrop-filter: blur(4px); /* Drastically reduced from 16px */
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
 }
