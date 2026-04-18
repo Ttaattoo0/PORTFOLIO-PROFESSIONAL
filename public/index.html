@@ -3,98 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tharun S | System Architecture</title>
+    <title>Tharun S | Full Stack Architect</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-black text-white overflow-x-hidden font-mono tracking-wide selection:bg-cyan-500 selection:text-black">
+<body class="bg-[#020617] text-slate-200 overflow-x-hidden font-inter selection:bg-blue-500/30 selection:text-white">
     
-    <canvas id="scifi-canvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
+    <canvas id="realistic-canvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
     
-    <div class="scanlines pointer-events-none fixed inset-0 z-50 opacity-20"></div>
+    <div class="fixed inset-0 bg-gradient-to-b from-transparent via-[#020617]/50 to-[#020617] -z-10"></div>
 
-    <nav class="fixed top-0 w-full z-40 bg-black/60 backdrop-blur-md border-b-2 border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.3)] uppercase">
-        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-            <div class="flex items-center gap-4">
-                <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                <a href="/" class="text-2xl font-orbitron font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 tracking-widest">
-                    SYS.OP // THARUN S
-                </a>
-            </div>
-            <div class="flex gap-8 text-sm font-bold tracking-widest">
-                <a href="/" class="text-cyan-400 hover:text-cyan-200 hover:drop-shadow-[0_0_8px_#22d3ee] transition-all">[ STATUS ]</a>
-                <a href="/projects.html" class="text-gray-400 hover:text-pink-400 hover:drop-shadow-[0_0_8px_#f472b6] transition-all">[ DEPLOYMENTS ]</a>
-                <a href="/contact.html" class="text-gray-400 hover:text-yellow-400 hover:drop-shadow-[0_0_8px_#facc15] transition-all">[ COMMS ]</a>
+    <nav class="fixed top-0 w-full z-40 bg-white/5 backdrop-blur-xl border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-xl font-bold tracking-widest text-white">THARUN <span class="text-blue-400 font-light">S</span></a>
+            <div class="flex gap-8 text-sm font-medium tracking-wide">
+                <a href="/" class="text-white hover:text-blue-300 transition-colors">Home</a>
+                <a href="/projects.html" class="text-slate-400 hover:text-white transition-colors">Projects</a>
+                <a href="/contact.html" class="text-slate-400 hover:text-white transition-colors">Contact</a>
             </div>
         </div>
     </nav>
 
-    <main class="min-h-screen flex flex-col justify-center px-6 relative pt-20 max-w-7xl mx-auto">
+    <main class="min-h-screen flex flex-col justify-center items-center px-6 relative pt-20 max-w-5xl mx-auto text-center">
         
-        <div class="absolute top-32 left-6 text-xs text-cyan-500/70 font-orbitron tracking-widest">
-            <p>LAT: 45.9221 // LNG: -12.441</p>
-            <p>UPLINK: SECURE</p>
-        </div>
-
-        <div class="relative z-10 w-full md:w-2/3">
-            <h2 class="text-yellow-400 text-sm md:text-lg tracking-[0.3em] font-orbitron mb-2 uppercase glitch-text" data-text="Initialization sequence complete">Initialization sequence complete</h2>
-            <h1 class="text-6xl md:text-8xl font-orbitron font-black mb-6 leading-none tracking-tighter text-white drop-shadow-[0_5px_15px_rgba(0,0,0,0.8)]">
-                FULL STACK <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">ARCHITECT</span>
-            </h1>
-            
-            <div class="cyber-box bg-black/40 backdrop-blur-sm p-6 border-l-4 border-cyan-500 max-w-xl">
-                <p class="text-gray-300 text-lg leading-relaxed font-share-tech">
-                    Specializing in secure logic, aggressive UI optimization, and scalable database infrastructure. Fluent in English, French, and Machine Code.
-                </p>
+        <div class="hero-element opacity-0 transform translate-y-10">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-sm font-medium tracking-wider text-slate-300 uppercase">
+                System UX & Backend Architecture
             </div>
+            <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight mb-6 text-white drop-shadow-xl">
+                Full Stack <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400 pb-2 inline-block">Developer</span>
+            </h1>
+            <p class="text-slate-300 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+                Forging responsive, secure, and highly functional digital environments. Majoring in Software Design with a focus on immersive user experiences.
+            </p>
         </div>
     </main>
 
-    <section class="py-24 px-6 relative z-10 bg-gradient-to-t from-black via-black/90 to-transparent mt-20">
+    <section class="py-32 px-6 relative z-10">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-orbitron font-bold text-cyan-400 mb-12 flex items-center gap-4">
-                <span class="w-12 h-1 bg-cyan-400"></span> SYSTEM CAPABILITIES
-            </h2>
-
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="cyber-card bg-gray-900/80 p-8 relative overflow-hidden group hover:bg-gray-800 transition-colors">
-                    <div class="absolute top-0 right-0 w-16 h-16 bg-pink-500/20 blur-2xl group-hover:bg-pink-500/40 transition-colors"></div>
-                    <h3 class="text-2xl font-orbitron text-pink-400 mb-4">01. INTERFACE</h3>
-                    <ul class="space-y-3 text-gray-400">
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-pink-400"></div> JavaScript (ES6+)</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-pink-400"></div> HTML5 / CSS3</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-pink-400"></div> Tailwind / Bootstrap</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-pink-400"></div> Three.js / WebGL</li>
-                    </ul>
+                <div class="glass-card p-10 rounded-3xl border border-white/10 hover:border-white/30 transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mb-6 text-blue-400 group-hover:scale-110 transition-transform">01</div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Frontend</h3>
+                    <p class="text-slate-400 font-light leading-relaxed mb-6">Building fluid, realistic, and responsive interfaces using modern frameworks.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Tailwind</span><span class="skill-tag">Three.js</span>
+                    </div>
                 </div>
 
-                <div class="cyber-card bg-gray-900/80 p-8 relative overflow-hidden group hover:bg-gray-800 transition-colors">
-                    <div class="absolute top-0 right-0 w-16 h-16 bg-cyan-500/20 blur-2xl group-hover:bg-cyan-500/40 transition-colors"></div>
-                    <h3 class="text-2xl font-orbitron text-cyan-400 mb-4">02. LOGIC</h3>
-                    <ul class="space-y-3 text-gray-400">
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-cyan-400"></div> Node.js / Express</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-cyan-400"></div> Java Architecture</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-cyan-400"></div> C Programming</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-cyan-400"></div> RESTful APIs</li>
-                    </ul>
+                <div class="glass-card p-10 rounded-3xl border border-white/10 hover:border-white/30 transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400 group-hover:scale-110 transition-transform">02</div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Backend</h3>
+                    <p class="text-slate-400 font-light leading-relaxed mb-6">Architecting secure logic, server routing, and seamless API integrations.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">Node.js</span><span class="skill-tag">Java</span><span class="skill-tag">C</span><span class="skill-tag">Express</span>
+                    </div>
                 </div>
 
-                <div class="cyber-card bg-gray-900/80 p-8 relative overflow-hidden group hover:bg-gray-800 transition-colors">
-                    <div class="absolute top-0 right-0 w-16 h-16 bg-yellow-400/20 blur-2xl group-hover:bg-yellow-400/40 transition-colors"></div>
-                    <h3 class="text-2xl font-orbitron text-yellow-400 mb-4">03. DATA</h3>
-                    <ul class="space-y-3 text-gray-400">
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-yellow-400"></div> MongoDB Clusters</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-yellow-400"></div> MySQL Relational</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-yellow-400"></div> JSON Parsing</li>
-                        <li class="flex items-center gap-2"><div class="w-2 h-2 bg-yellow-400"></div> SQLPLUS</li>
-                    </ul>
+                <div class="glass-card p-10 rounded-3xl border border-white/10 hover:border-white/30 transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center mb-6 text-teal-400 group-hover:scale-110 transition-transform">03</div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Database</h3>
+                    <p class="text-slate-400 font-light leading-relaxed mb-6">Structuring scalable data models and managing cloud-based clusters.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">MongoDB</span><span class="skill-tag">MySQL</span><span class="skill-tag">JSON</span><span class="skill-tag">SQLPLUS</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

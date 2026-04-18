@@ -1,63 +1,92 @@
 // ==========================================
-// 1. 3D SYNTHWAVE MOUNTAIN LANDSCAPE
+// 1. ELEGANT GSAP ENTRANCE ANIMATIONS
 // ==========================================
-const canvas = document.getElementById('scifi-canvas');
+const heroElements = document.querySelectorAll('.hero-element');
+if (heroElements.length > 0) {
+    gsap.to(heroElements, {
+        y: 0,
+        opacity: 1,
+        duration: 1.5,
+        stagger: 0.2,
+        ease: "power3.out",
+        delay: 0.2
+    });
+}
+
+// ==========================================
+// 2. REALISTIC 3D MIDNIGHT OCEAN
+// ==========================================
+const canvas = document.getElementById('realistic-canvas');
 const scene = new THREE.Scene();
 
-// Neon pink fog for horizon blending
-scene.fog = new THREE.FogExp2(0x050114, 0.025);
+// Soft atmospheric fog to blend the horizon into the dark background
+scene.fog = new THREE.FogExp2(0x020617, 0.015);
 
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 5, 20);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 15, 40);
 
-const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-// -- Generate Terrain --
-const planeGeometry = new THREE.PlaneGeometry(200, 100, 60, 30);
-// Displace vertices to make mountains
-const vertices = planeGeometry.attributes.position.array;
-for (let i = 0; i < vertices.length; i += 3) {
-    // Only raise the edges, keep the center flat for the "road"
-    const x = vertices[i];
-    if(Math.abs(x) > 10) {
-        vertices[i + 2] = Math.random() * 8 + (Math.abs(x) * 0.2); // Height (z in plane geometry)
-    } else {
-        vertices[i + 2] = Math.random() * 0.5; // Flat road
-    }
+// --- The Ocean Geometry ---
+// High segment count allows for smooth, realistic wave deformation
+const oceanGeometry = new THREE.PlaneGeometry(300, 300, 150, 150);
+
+// Rotate to lay flat
+oceanGeometry.rotateX(-Math.PI / 2);
+
+// Save original vertices for wave math
+const positionAttribute = oceanGeometry.attributes.position;
+const vertexData = [];
+for (let i = 0; i < positionAttribute.count; i++) {
+    vertexData.push({
+        x: positionAttribute.getX(i),
+        y: positionAttribute.getY(i),
+        z: positionAttribute.getZ(i),
+        ang: Math.random() * Math.PI * 2, // Random starting angle
+        amp: Math.random() * 1.5 + 0.5,   // Wave height
+        speed: Math.random() * 0.02 + 0.01// Wave speed
+    });
 }
-planeGeometry.computeVertexNormals();
 
-const planeMaterial = new THREE.MeshBasicMaterial({
-    color: 0x06b6d4, // Cyan wireframe
-    wireframe: true,
-    transparent: true,
-    opacity: 0.3
+// --- The Ocean Material ---
+// MeshStandardMaterial reacts realistically to light
+const oceanMaterial = new THREE.MeshStandardMaterial({
+    color: 0x051330,       // Deep ocean blue
+    metalness: 0.9,        // Highly reflective like water
+    roughness: 0.15,       // Slight scatter for realism
+    flatShading: false
 });
 
-const terrain = new THREE.Mesh(planeGeometry, planeMaterial);
-terrain.rotation.x = -Math.PI / 2;
-terrain.position.y = -5;
-scene.add(terrain);
+const ocean = new THREE.Mesh(oceanGeometry, oceanMaterial);
+scene.add(ocean);
 
-// -- Glowing Synthwave Sun --
-const sunGeometry = new THREE.CircleGeometry(40, 64);
-const sunMaterial = new THREE.MeshBasicMaterial({ 
-    color: 0xf472b6, // Pink sun
-    transparent: true,
-    opacity: 0.9,
-    fog: false
-});
-const sun = new THREE.Mesh(sunGeometry, sunMaterial);
-sun.position.set(0, 15, -80);
-scene.add(sun);
+// --- Realistic Lighting ---
+// Ambient light for base visibility
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+scene.add(ambientLight);
 
-// Mouse interaction tracking
-let mouseX = 0, mouseY = 0;
+// Strong directional "Moonlight" to catch the water reflections
+const moonLight = new THREE.DirectionalLight(0xa5b4fc, 2.5); // Indigo tinted light
+moonLight.position.set(50, 100, -50);
+moonLight.target = ocean;
+scene.add(moonLight);
+
+// A subtle blue point light moving through the water for depth
+const depthLight = new THREE.PointLight(0x3b82f6, 3, 200);
+depthLight.position.set(0, -10, 0);
+scene.add(depthLight);
+
+// --- Smooth Mouse Tracking ---
+let targetX = 0;
+let targetY = 0;
+let currentX = 0;
+let currentY = 0;
+
 document.addEventListener('mousemove', (event) => {
-    mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-    mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+    targetX = (event.clientX / window.innerWidth) * 2 - 1;
+    targetY = -(event.clientY / window.innerHeight) * 2 + 1;
 });
 
 const clock = new THREE.Clock();
@@ -65,14 +94,26 @@ const clock = new THREE.Clock();
 function animate() {
     const elapsedTime = clock.getElapsedTime();
     
-    // Simulate flying forward by moving terrain towards camera
-    // Resetting when it moves too far
-    terrain.position.z = (elapsedTime * 15) % 10;
+    // Animate the ocean waves using math (Sine waves)
+    for (let i = 0; i < positionAttribute.count; i++) {
+        const v = vertexData[i];
+        // Combine multiple sine waves for a chaotic, realistic water surface
+        const wave1 = Math.sin(v.x * 0.05 + elapsedTime * v.speed + v.ang) * v.amp;
+        const wave2 = Math.cos(v.z * 0.05 + elapsedTime * (v.speed*0.8)) * (v.amp*0.5);
+        
+        positionAttribute.setY(i, wave1 + wave2);
+    }
+    // Tell Three.js the geometry has updated so light reflects correctly
+    positionAttribute.needsUpdate = true;
+    oceanGeometry.computeVertexNormals();
+
+    // Smooth camera drift (LERP)
+    currentX += (targetX - currentX) * 0.02;
+    currentY += (targetY - currentY) * 0.02;
     
-    // Cinematic camera sway based on mouse
-    camera.position.x += (mouseX * 5 - camera.position.x) * 0.05;
-    camera.position.y += (mouseY * 2 + 5 - camera.position.y) * 0.05;
-    camera.lookAt(0, 5, -80);
+    camera.position.x = currentX * 10;
+    camera.position.y = 15 + (currentY * 5);
+    camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
     window.requestAnimationFrame(animate);
@@ -86,7 +127,7 @@ window.addEventListener('resize', () => {
 });
 
 // ==========================================
-// 2. BACKEND API INTEGRATION (Projects & Contact)
+// 3. FULL STACK API INTEGRATION
 // ==========================================
 
 const projectsContainer = document.getElementById('dynamic-projects-container');
@@ -101,12 +142,11 @@ if (projectsContainer) {
 
             projects.forEach(project => {
                 const div = document.createElement('div');
-                div.className = 'cyber-card-project bg-black/70 backdrop-blur-md p-8 border-t-2 border-pink-500 relative group';
+                div.className = 'glass-card p-10 rounded-3xl border border-white/10 hover:border-white/30 transition-all duration-500 mb-8';
                 div.innerHTML = `
-                    <div class="absolute top-0 right-0 bg-pink-500 text-black font-bold px-3 py-1 text-sm font-orbitron">IMPORTED</div>
-                    <h3 class="text-3xl font-orbitron font-bold mb-2 text-white mt-4">${project.title}</h3>
-                    <p class="text-pink-400 text-sm tracking-widest mb-4 uppercase">${project.role}</p>
-                    <p class="text-gray-300 text-lg leading-relaxed font-share-tech">${project.description}</p>
+                    <div class="text-blue-400 text-xs font-bold tracking-widest mb-3 uppercase">${project.role}</div>
+                    <h3 class="text-3xl font-bold text-white mb-4">${project.title}</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">${project.description}</p>
                 `;
                 projectsContainer.appendChild(div);
             });
@@ -128,7 +168,8 @@ if (contactForm) {
         };
 
         const submitBtn = contactForm.querySelector('button');
-        submitBtn.innerText = "TRANSMITTING...";
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = "Sending...";
         submitBtn.disabled = true;
 
         try {
@@ -142,19 +183,19 @@ if (contactForm) {
             
             formResponse.classList.remove('hidden');
             if (result.success) {
-                formResponse.className = "mt-4 text-center text-cyan-400 font-orbitron font-bold uppercase tracking-widest";
-                formResponse.innerText = "[ SUCCESS: PAYLOAD DELIVERED ]";
+                formResponse.className = "mt-6 text-center text-sm font-medium text-blue-400";
+                formResponse.innerText = "Message sent successfully. I will be in touch.";
                 contactForm.reset();
             } else {
-                formResponse.className = "mt-4 text-center text-red-500 font-orbitron font-bold uppercase tracking-widest";
-                formResponse.innerText = "[ ERROR: TRANSMISSION FAILED ]";
+                formResponse.className = "mt-6 text-center text-sm font-medium text-red-400";
+                formResponse.innerText = "Failed to send message. Please try again.";
             }
         } catch (err) {
             formResponse.classList.remove('hidden');
-            formResponse.className = "mt-4 text-center text-red-500 font-orbitron font-bold uppercase tracking-widest";
-            formResponse.innerText = "[ CRITICAL NETWORK FAILURE ]";
+            formResponse.className = "mt-6 text-center text-sm font-medium text-red-400";
+            formResponse.innerText = "Network error. Please try again.";
         } finally {
-            submitBtn.innerText = "TRANSMIT DATA";
+            submitBtn.innerText = originalText;
             submitBtn.disabled = false;
         }
     });

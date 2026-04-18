@@ -1,75 +1,25 @@
-/* Font Overrides */
-.font-orbitron { font-family: 'Orbitron', sans-serif; }
-.font-share-tech { font-family: 'Share Tech Mono', monospace; }
+.font-inter { font-family: 'Inter', sans-serif; }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #050505; }
-::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 0px; } /* Cyan block */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #020617; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
 
-body { background-color: #030305; }
+body { background-color: #020617; }
 
-/* CRT Scanlines Effect */
-.scanlines {
-    background: linear-gradient(
-        to bottom,
-        rgba(255,255,255,0),
-        rgba(255,255,255,0) 50%,
-        rgba(0,0,0,0.2) 50%,
-        rgba(0,0,0,0.2)
-    );
-    background-size: 100% 4px;
+/* Elegant Glassmorphism */
+.glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
 }
 
-/* Sci-Fi Angled Cards (Clip Path) */
-.cyber-card, .cyber-card-project, .cyber-card-contact {
-    clip-path: polygon(
-        0 0, 
-        calc(100% - 20px) 0, 
-        100% 20px, 
-        100% 100%, 
-        20px 100%, 
-        0 calc(100% - 20px)
-    );
-}
-
-/* Glitch Text Animation */
-.glitch-text {
-    position: relative;
-}
-.glitch-text::before, .glitch-text::after {
-    content: attr(data-text);
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    opacity: 0.8;
-}
-.glitch-text::before {
-    left: 2px;
-    text-shadow: -2px 0 red;
-    clip: rect(44px, 450px, 56px, 0);
-    animation: glitch-anim 5s infinite linear alternate-reverse;
-}
-.glitch-text::after {
-    left: -2px;
-    text-shadow: -2px 0 blue;
-    clip: rect(44px, 450px, 56px, 0);
-    animation: glitch-anim2 5s infinite linear alternate-reverse;
-}
-
-@keyframes glitch-anim {
-    0% { clip: rect(21px, 9999px, 94px, 0); }
-    20% { clip: rect(61px, 9999px, 52px, 0); }
-    40% { clip: rect(74px, 9999px, 14px, 0); }
-    60% { clip: rect(100px, 9999px, 53px, 0); }
-    80% { clip: rect(54px, 9999px, 86px, 0); }
-    100% { clip: rect(31px, 9999px, 5px, 0); }
-}
-@keyframes glitch-anim2 {
-    0% { clip: rect(65px, 9999px, 100px, 0); }
-    20% { clip: rect(10px, 9999px, 83px, 0); }
-    40% { clip: rect(52px, 9999px, 20px, 0); }
-    60% { clip: rect(21px, 9999px, 73px, 0); }
-    80% { clip: rect(98px, 9999px, 34px, 0); }
-    100% { clip: rect(43px, 9999px, 65px, 0); }
+.skill-tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 300;
 }
