@@ -1,25 +1,24 @@
 .font-inter { font-family: 'Inter', sans-serif; }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #020617; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0f172a; } /* Slate 900 */
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a855f7; } /* Purple 500 */
 
-body { background-color: #020617; }
-
-/* Elegant Glassmorphism */
-.glass-card {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+/* The Magic Parallax Background Class */
+.bg-landscape {
+    background-image: url('bg-landscape.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* This creates the parallax effect */
+    background-repeat: no-repeat;
 }
 
-.skill-tag {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #cbd5e1;
-    font-size: 0.75rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 9999px;
-    font-weight: 300;
+/* Elegant Frosted Glass */
+.glass-card {
+    background: rgba(30, 41, 59, 0.4); /* Slate 800 with transparency */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }

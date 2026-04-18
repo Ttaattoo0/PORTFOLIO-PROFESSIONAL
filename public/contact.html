@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact | Tharun S</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#020617] text-slate-200 overflow-x-hidden font-inter pt-24 min-h-screen flex flex-col">
+<body class="text-slate-100 overflow-x-hidden font-inter bg-slate-900 pt-24 min-h-screen flex flex-col">
     
-    <canvas id="realistic-canvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
-    <div class="fixed inset-0 bg-gradient-to-b from-transparent via-[#020617]/80 to-[#020617] -z-10"></div>
+    <div class="fixed inset-0 w-full h-full -z-20 bg-landscape"></div>
+    <div class="fixed inset-0 -z-10 bg-slate-900/85 backdrop-blur-[2px]"></div>
 
-    <nav class="fixed top-0 w-full z-40 bg-white/5 backdrop-blur-xl border-b border-white/10">
+    <nav class="fixed top-0 w-full z-40 bg-slate-900/50 backdrop-blur-xl border-b border-white/5">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="/" class="text-xl font-bold tracking-widest text-white">THARUN <span class="text-blue-400 font-light">S</span></a>
+            <a href="/" class="text-xl font-bold tracking-widest text-white">THARUN <span class="text-purple-400 font-light">S</span></a>
             <div class="flex gap-8 text-sm font-medium tracking-wide">
                 <a href="/" class="text-slate-400 hover:text-white transition-colors">Home</a>
                 <a href="/projects.html" class="text-slate-400 hover:text-white transition-colors">Projects</a>
-                <a href="/contact.html" class="text-white hover:text-blue-300 transition-colors">Contact</a>
+                <a href="/contact.html" class="text-white transition-colors">Contact</a>
             </div>
         </div>
     </nav>
@@ -27,54 +27,53 @@
     <main class="flex-grow flex items-center justify-center px-6 py-12">
         <div class="max-w-5xl w-full grid md:grid-cols-2 gap-16 hero-element opacity-0">
             
-            <div class="glass-card p-10 rounded-3xl border border-white/10 shadow-2xl shadow-black/50">
-                <h2 class="text-3xl font-bold mb-2 text-white">Get in touch</h2>
-                <p class="text-slate-400 text-sm font-light mb-8">Reach out for opportunities or collaborations.</p>
+            <div class="glass-card p-10 rounded-2xl border border-white/10 shadow-2xl">
+                <h2 class="text-2xl font-bold mb-2 text-white">Open a Ticket</h2>
+                <p class="text-slate-400 text-sm font-light mb-8">Reach out regarding Technical Support roles or consultations.</p>
                 
                 <form id="contact-form" class="space-y-5">
                     <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1 uppercase tracking-wider">Name</label>
-                        <input type="text" id="name" required class="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-blue-500 focus:bg-white/10 transition-all font-light">
+                        <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Name</label>
+                        <input type="text" id="name" required class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-purple-500 transition-all font-light">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1 uppercase tracking-wider">Email</label>
-                        <input type="email" id="email" required class="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-blue-500 focus:bg-white/10 transition-all font-light">
+                        <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Email</label>
+                        <input type="email" id="email" required class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-purple-500 transition-all font-light">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-400 mb-1 uppercase tracking-wider">Message</label>
-                        <textarea id="message" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-blue-500 focus:bg-white/10 transition-all font-light resize-none"></textarea>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1 uppercase tracking-wider">Inquiry</label>
+                        <textarea id="message" rows="4" required class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-purple-500 transition-all font-light resize-none"></textarea>
                     </div>
-                    <button type="submit" class="w-full bg-white text-black hover:bg-slate-200 font-semibold py-3 rounded-xl transition-colors duration-300">Send Message</button>
+                    <button type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-medium py-3 rounded-lg transition-colors duration-300 shadow-lg shadow-purple-900/50">Submit Request</button>
                 </form>
                 <div id="form-response" class="hidden mt-6 text-center text-sm font-medium"></div>
             </div>
 
             <div class="flex flex-col justify-center space-y-6">
                 <div>
-                    <h3 class="text-4xl font-extrabold mb-4 text-white">Let's build something.</h3>
-                    <p class="text-slate-400 font-light text-lg leading-relaxed mb-6">I am currently open to new opportunities as a Full Stack Developer or System UX Engineer.</p>
+                    <h3 class="text-3xl font-bold mb-4 text-white">Let's Connect.</h3>
+                    <p class="text-slate-300 font-light leading-relaxed mb-6">I am actively seeking roles where I can leverage my development background to provide top-tier technical support and system troubleshooting.</p>
                 </div>
 
-                <a href="https://www.linkedin.com/in/tharun-s-4bb6b5283" target="_blank" class="glass-card p-6 rounded-2xl border border-white/10 hover:border-blue-400 hover:bg-white/5 transition-all flex items-center justify-between group">
+                <a href="https://www.linkedin.com/in/tharun-s-4bb6b5283" target="_blank" class="glass-card p-6 rounded-xl border border-white/10 hover:border-purple-400 hover:bg-white/5 transition-all flex items-center justify-between group">
                     <div>
-                        <h4 class="text-lg font-semibold text-white group-hover:text-blue-400 transition-colors">LinkedIn</h4>
-                        <p class="text-slate-400 font-light text-sm mt-1">tharun-s-4bb6b5283</p>
+                        <h4 class="text-base font-semibold text-white group-hover:text-purple-400 transition-colors">LinkedIn Profile</h4>
+                        <p class="text-slate-400 font-light text-sm mt-1">View professional history</p>
                     </div>
-                    <svg class="w-6 h-6 text-slate-500 group-hover:text-blue-400 transform group-hover:translate-x-2 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <svg class="w-5 h-5 text-slate-500 group-hover:text-purple-400 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </a>
 
-                <a href="https://github.com/YOUR_GITHUB_HANDLE_HERE" target="_blank" class="glass-card p-6 rounded-2xl border border-white/10 hover:border-white/40 hover:bg-white/5 transition-all flex items-center justify-between group">
+                <a href="https://github.com/YOUR_GITHUB_HANDLE_HERE" target="_blank" class="glass-card p-6 rounded-xl border border-white/10 hover:border-white/40 hover:bg-white/5 transition-all flex items-center justify-between group">
                     <div>
-                        <h4 class="text-lg font-semibold text-white transition-colors">GitHub</h4>
-                        <p class="text-slate-400 font-light text-sm mt-1">Explore my repositories</p>
+                        <h4 class="text-base font-semibold text-white transition-colors">GitHub Repositories</h4>
+                        <p class="text-slate-400 font-light text-sm mt-1">Review code and architecture</p>
                     </div>
-                    <svg class="w-6 h-6 text-slate-500 group-hover:text-white transform group-hover:translate-x-2 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <svg class="w-5 h-5 text-slate-500 group-hover:text-white transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </a>
             </div>
         </div>
     </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="script.js"></script>
 </body>
