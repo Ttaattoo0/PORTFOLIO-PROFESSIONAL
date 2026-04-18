@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Tharun S</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white overflow-x-hidden font-sans pt-24">
+    <canvas id="ethereal-canvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
+
+    <nav class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold tracking-widest text-white">THARUN<span class="text-blue-400">S</span></a>
+            <div class="flex gap-8 text-sm font-medium tracking-wide">
+                <a href="/" class="text-gray-300 hover:text-white transition-colors">Home</a>
+                <a href="/projects.html" class="text-blue-400 hover:text-blue-300 transition-colors">Projects</a>
+                <a href="/contact.html" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-extrabold mb-4 drop-shadow-lg">Featured Systems</h1>
+            <p class="text-xl text-gray-400">Software design, UI/UX optimization, and secure environments.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+            <div class="glass-panel p-10 rounded-2xl border border-blue-500/30 hover:border-blue-400 transition-all duration-500 group">
+                <div class="text-blue-400 text-sm font-bold tracking-widest mb-2">CERTIFICATION</div>
+                <h3 class="text-3xl font-bold mb-4 text-white group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-all">TATA Cybersecurity Analyst</h3>
+                <p class="text-gray-300 text-lg mb-6 leading-relaxed">Executed practical tasks in Identity and Access Management (IAM) fundamentals, strategy assessment, crafted custom IAM solutions, and completed secure platform integration.</p>
+                <div class="text-sm text-gray-500 font-mono bg-black/50 p-3 rounded inline-block">Verify: HH5KSJ8uxnjsj9pQY</div>
+            </div>
+
+            <div class="glass-panel p-10 rounded-2xl border border-white/10 hover:border-white/40 transition-all duration-500">
+                <div class="text-gray-400 text-sm font-bold tracking-widest mb-2">HACKATHON LEAD</div>
+                <h3 class="text-3xl font-bold mb-4">Instant Response App</h3>
+                <p class="text-gray-300 text-lg leading-relaxed">Led development of an advanced automation system. Streamlined manufacturing processes, achieving a 15% increase in operational efficiency, a 10% cost reduction, and a 20% decrease in equipment downtime.</p>
+            </div>
+
+            <div class="glass-panel p-10 rounded-2xl border border-white/10 hover:border-white/40 transition-all duration-500">
+                <div class="text-gray-400 text-sm font-bold tracking-widest mb-2">SYSTEM UX ENGINEER</div>
+                <h3 class="text-3xl font-bold mb-4">Hinata Chatbot</h3>
+                <p class="text-gray-300 text-lg leading-relaxed">Designed and optimized a web-based robotic control dashboard. Provided full-stack technical support, contributing to a 12% system performance boost and a 15% reduction in application-level errors.</p>
+            </div>
+            
+            <div id="dynamic-projects-container" class="col-span-1 md:col-span-2">
+                 <div id="loading-text" class="text-center text-gray-500 py-10 font-mono animate-pulse">Syncing with secure MongoDB cluster...</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

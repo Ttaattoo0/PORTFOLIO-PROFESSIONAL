@@ -1,0 +1,88 @@
+:root {
+    --bg-color: #010103;
+    --accent-color: #00ffcc;
+    --terminal-bg: rgba(5, 5, 10, 0.85);
+}
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--bg-color);
+    overflow-x: hidden;
+    color: #fff;
+}
+
+.fira-code { font-family: 'Fira Code', monospace; }
+.accent-text { 
+    color: var(--accent-color); 
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+}
+
+#parallax-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh; z-index: 1;
+}
+
+.content-overlay { position: relative; z-index: 10; }
+
+.glass-panel {
+    background: rgba(15, 15, 20, 0.4);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.interactive-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(0, 255, 204, 0.3);
+    box-shadow: 0 15px 40px rgba(0, 255, 204, 0.1);
+}
+
+/* Terminal Styles */
+.terminal-window {
+    background: var(--terminal-bg);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    overflow: hidden;
+}
+
+.dot { width: 12px; height: 12px; display: inline-block; }
+
+.cursor {
+    display: inline-block;
+    width: 10px; height: 1.2em;
+    background-color: var(--accent-color);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.navbar {
+    background: linear-gradient(to bottom, rgba(1, 1, 3, 0.95), transparent) !important;
+}
+
+/* Custom Scrollbar for Cinematic feel */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+html { scroll-behavior: smooth; }
+
+.glass-panel {
+    background: rgba(10, 10, 15, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}

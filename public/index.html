@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharun S | Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white overflow-x-hidden font-sans">
+    <canvas id="ethereal-canvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
+
+    <nav class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-lg border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold tracking-widest text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">THARUN<span class="text-blue-400">S</span></a>
+            <div class="flex gap-8 text-sm font-medium tracking-wide">
+                <a href="/" class="text-blue-400 hover:text-blue-300 transition-colors">Home</a>
+                <a href="/projects.html" class="text-gray-300 hover:text-white transition-colors">Projects</a>
+                <a href="/contact.html" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-h-screen flex flex-col items-center justify-center relative px-6 text-center pt-20">
+        <h1 id="heavenly-name" class="text-7xl md:text-9xl font-extrabold tracking-tighter mb-4 opacity-0 drop-shadow-[0_0_40px_rgba(255,255,255,0.4)]">
+    THARUN <span class="text-transparent bg-clip-text bg-gradient-to-b from-blue-300 to-blue-700 pb-2 inline-block">S</span>
+</h1>
+        <p id="hero-subtitle" class="text-xl md:text-3xl text-gray-400 font-light tracking-wide max-w-2xl opacity-0">
+            Full Stack Developer & System UX Engineer
+        </p>
+    </main>
+
+    <section class="py-24 bg-gradient-to-b from-transparent to-black/90 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16">
+            <div class="space-y-6">
+                <h2 class="text-4xl font-bold border-l-4 border-blue-500 pl-4">The Architect</h2>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    I am a highly driven Full Stack Developer currently majoring in Software Design at KG College of Arts and Science. With a growing proficiency in both front-end aesthetics and back-end architecture, I specialize in forging responsive, immersive, and highly functional digital environments.
+                </p>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    Beyond coding, I bring a collaborative approach to problem-solving and a meticulous attention to detail, ensuring that every project is optimized for both operational efficiency and user experience. Fluent in English and French, I bridge the gap between complex logic and accessible design.
+                </p>
+            </div>
+            
+            <div class="glass-panel p-8 rounded-2xl border border-white/10">
+                <h2 class="text-3xl font-bold mb-6 text-blue-400">Technical Arsenal</h2>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="text-white font-semibold mb-2">Frontend Interface</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">JavaScript</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">HTML5</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">CSS3</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">Bootstrap</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">Tailwind</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-2 mt-4">Backend Architecture</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">Node JS</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">Java</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">C</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-2 mt-4">Database Systems</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">MongoDB</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">MySQL</span>
+                            <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-gray-300">SQLPLUS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
