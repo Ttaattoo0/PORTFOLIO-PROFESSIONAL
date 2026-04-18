@@ -1,88 +1,75 @@
-:root {
-    --bg-color: #010103;
-    --accent-color: #00ffcc;
-    --terminal-bg: rgba(5, 5, 10, 0.85);
-}
+/* Font Overrides */
+.font-orbitron { font-family: 'Orbitron', sans-serif; }
+.font-share-tech { font-family: 'Share Tech Mono', monospace; }
 
-/* Custom Webkit Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-color); }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 0px; } /* Cyan block */
 
-body {
-    margin: 0; padding: 0;
-    font-family: 'Space Grotesk', sans-serif;
-    background-color: var(--bg-color);
-    overflow-x: hidden;
-    color: #fff;
+body { background-color: #030305; }
+
+/* CRT Scanlines Effect */
+.scanlines {
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
 }
 
-.fira-code { font-family: 'Fira Code', monospace; }
-.accent-text { 
-    color: var(--accent-color); 
-    text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+/* Sci-Fi Angled Cards (Clip Path) */
+.cyber-card, .cyber-card-project, .cyber-card-contact {
+    clip-path: polygon(
+        0 0, 
+        calc(100% - 20px) 0, 
+        100% 20px, 
+        100% 100%, 
+        20px 100%, 
+        0 calc(100% - 20px)
+    );
 }
 
-#parallax-canvas {
-    position: fixed; top: 0; left: 0;
-    width: 100vw; height: 100vh; z-index: 1;
+/* Glitch Text Animation */
+.glitch-text {
+    position: relative;
+}
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.8;
+}
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 red;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 blue;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
 }
 
-.content-overlay { position: relative; z-index: 10; }
-
-.glass-panel {
-    background: rgba(15, 15, 20, 0.4);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+@keyframes glitch-anim {
+    0% { clip: rect(21px, 9999px, 94px, 0); }
+    20% { clip: rect(61px, 9999px, 52px, 0); }
+    40% { clip: rect(74px, 9999px, 14px, 0); }
+    60% { clip: rect(100px, 9999px, 53px, 0); }
+    80% { clip: rect(54px, 9999px, 86px, 0); }
+    100% { clip: rect(31px, 9999px, 5px, 0); }
 }
-
-.interactive-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    border-color: rgba(0, 255, 204, 0.3);
-    box-shadow: 0 15px 40px rgba(0, 255, 204, 0.1);
-}
-
-/* Terminal Styles */
-.terminal-window {
-    background: var(--terminal-bg);
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.1);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-    overflow: hidden;
-}
-
-.dot { width: 12px; height: 12px; display: inline-block; }
-
-.cursor {
-    display: inline-block;
-    width: 10px; height: 1.2em;
-    background-color: var(--accent-color);
-    vertical-align: middle;
-    animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}
-
-.navbar {
-    background: linear-gradient(to bottom, rgba(1, 1, 3, 0.95), transparent) !important;
-}
-
-/* Custom Scrollbar for Cinematic feel */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #000; }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
-
-html { scroll-behavior: smooth; }
-
-.glass-panel {
-    background: rgba(10, 10, 15, 0.6);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+@keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    20% { clip: rect(10px, 9999px, 83px, 0); }
+    40% { clip: rect(52px, 9999px, 20px, 0); }
+    60% { clip: rect(21px, 9999px, 73px, 0); }
+    80% { clip: rect(98px, 9999px, 34px, 0); }
+    100% { clip: rect(43px, 9999px, 65px, 0); }
 }
